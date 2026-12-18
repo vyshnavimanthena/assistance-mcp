@@ -77,14 +77,36 @@ The concurrency tests were also run five extra times in a row, all passing.
 Last full run, from a clean clone with the commands above (`python -m pytest`, macOS, Python 3.12.13):
 
 ```
-TEST_OUTPUT_PLACEHOLDER
+platform darwin -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0
+rootdir: /path/to/clean-clone
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 114 items
+
+tests/test_access.py ................................                    [ 28%]
+tests/test_concurrency.py ......................                         [ 47%]
+tests/test_lifecycle_and_funding.py ................                     [ 61%]
+tests/test_mcp_end_to_end.py ...............                             [ 74%]
+tests/test_traceability.py .                                             [ 75%]
+tests/test_validation_and_retries.py ............................        [100%]
+
+============================= 114 passed in 23.70s =============================
 ```
 
 No tests were skipped or left unrun. Coverage by requirement is in `TRACEABILITY.md`, which `tests/test_traceability.py` checks against `SPEC.md`.
 
 ## Time spent
 
-TIME_PLACEHOLDER
+| Time (IST, 18 Dec 2026) | Milestone |
+| --- | --- |
+| 15:36 | Specification work started (the clock) |
+| 17:45 | `SPEC.md` committed, before any code |
+| 17:51 | Server, business rules and tests committed |
+| 17:52 | Amount-coercion fix and demo client committed |
+| 18:00 | Documentation committed; clean-clone run |
+
+Elapsed: about 2 h 25 min, inside the 3-hour limit. The 15:36 to 17:45 window also included time spent learning MCP and concurrency concepts that was not spent on the deliverables.
 
 ## Known limitations
 
