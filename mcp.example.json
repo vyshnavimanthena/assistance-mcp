@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "assistance-cb-caseworker": {
+      "command": "/ABSOLUTE/PATH/TO/assistance-mcp/.venv/bin/assistance-server",
+      "env": {
+        "ASSIST_STAFF_ID": "staff_cb_caseworker",
+        "ASSIST_DB_PATH": "/ABSOLUTE/PATH/TO/assistance-mcp/data/assistance.db"
+      }
+    },
+    "assistance-cb-manager": {
+      "command": "/ABSOLUTE/PATH/TO/assistance-mcp/.venv/bin/assistance-server",
+      "env": {
+        "ASSIST_STAFF_ID": "staff_cb_manager",
+        "ASSIST_DB_PATH": "/ABSOLUTE/PATH/TO/assistance-mcp/data/assistance.db"
+      }
+    },
+    "assistance-cb-finance": {
+      "command": "/ABSOLUTE/PATH/TO/assistance-mcp/.venv/bin/assistance-server",
+      "env": {
+        "ASSIST_STAFF_ID": "staff_cb_finance",
+        "ASSIST_DB_PATH": "/ABSOLUTE/PATH/TO/assistance-mcp/data/assistance.db"
+      }
+    }
+  }
+}
