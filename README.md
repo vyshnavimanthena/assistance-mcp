@@ -104,9 +104,10 @@ No tests were skipped or left unrun. Coverage by requirement is in `TRACEABILITY
 | 17:45 | `SPEC.md` committed, before any code |
 | 17:51 | Server, business rules and tests committed |
 | 17:52 | Amount-coercion fix and demo client committed |
-| 18:00 | Documentation committed; clean-clone run |
+| 17:54 | Documentation committed; clean-clone run |
+| 17:55 | Test results and this timeline recorded |
 
-Elapsed: about 2 h 25 min, inside the 3-hour limit. The 15:36 to 17:45 window also included time spent learning MCP and concurrency concepts that was not spent on the deliverables.
+Elapsed: 2 h 19 min (15:36 to 17:55), inside the 3-hour limit. The 15:36 to 17:45 window also included time spent learning MCP and concurrency concepts that was not spent on the deliverables.
 
 ## Known limitations
 
