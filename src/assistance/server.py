@@ -103,7 +103,8 @@ def create_request(
     participant_id: Annotated[str, Field(min_length=1, description="Participant ID from list_participants")],
     fund_id: FundId,
     amount_cents: Annotated[
-        int, Field(ge=1, le=service.MAX_AMOUNT_CENTS, description="Amount in whole US cents: $300.00 is 30000")
+        # strict: without it the schema layer turns true into 1 and "300" into 300 before our checks run
+        int, Field(strict=True, ge=1, le=service.MAX_AMOUNT_CENTS, description="Amount in whole US cents: $300.00 is 30000")
     ],
     purpose: Annotated[str, Field(min_length=1, max_length=500, description="What the money is for, e.g. 'December rent'")],
     client_request_id: Annotated[

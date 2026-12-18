@@ -117,7 +117,7 @@ def test_wrong_role_and_other_nonprofit_through_mcp(db_file):
     assert still.structured_content["status"] == "PENDING"
 
 
-@pytest.mark.parametrize("amount", [0, -5, 300.5, "abc"])
+@pytest.mark.parametrize("amount", [0, -5, 300.5, "abc", True, "30000", 30000.0, None])
 def test_schema_rejects_invalid_amounts_through_mcp(db_file, amount):
     """A16, R5, R15: the input schema refuses bad amounts before any code runs."""
 
