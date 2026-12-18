@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "assistance-mcp"
+version = "0.1.0"
+description = "Headless MCP server for emergency assistance funding requests"
+requires-python = ">=3.12"
+dependencies = ["mcp==2.3.0"]
+
+[project.optional-dependencies]
+test = ["pytest==8.4.2"]
+
+[project.scripts]
+assistance-server = "assistance.server:main"
+assistance-reset = "assistance.seed:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
