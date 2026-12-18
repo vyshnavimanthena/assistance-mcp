@@ -82,16 +82,16 @@ rootdir: /path/to/clean-clone
 configfile: pyproject.toml
 testpaths: tests
 plugins: anyio-4.16.0
-collected 114 items
+collected 117 items
 
-tests/test_access.py ................................                    [ 28%]
-tests/test_concurrency.py ......................                         [ 47%]
-tests/test_lifecycle_and_funding.py ................                     [ 61%]
-tests/test_mcp_end_to_end.py ...............                             [ 74%]
-tests/test_traceability.py .                                             [ 75%]
+tests/test_access.py ................................                    [ 27%]
+tests/test_concurrency.py .........................                      [ 48%]
+tests/test_lifecycle_and_funding.py ................                     [ 62%]
+tests/test_mcp_end_to_end.py ...............                             [ 75%]
+tests/test_traceability.py .                                             [ 76%]
 tests/test_validation_and_retries.py ............................        [100%]
 
-============================= 114 passed in 23.70s =============================
+============================= 117 passed in 23.52s =============================
 ```
 
 No tests were skipped or left unrun. Coverage by requirement is in `TRACEABILITY.md`, which `tests/test_traceability.py` checks against `SPEC.md`.
@@ -108,6 +108,8 @@ No tests were skipped or left unrun. Coverage by requirement is in `TRACEABILITY
 | 17:55 | Test results and this timeline recorded |
 
 Elapsed: 2 h 19 min (15:36 to 17:55), inside the 3-hour limit. The 15:36 to 17:45 window also included time spent learning MCP and concurrency concepts that was not spent on the deliverables.
+
+After the timed session, a review of the submission led to the small fixes in `CHANGES.md` #7 and #8 (three tests added). They are in a separate commit and are not counted in the time above.
 
 ## Known limitations
 

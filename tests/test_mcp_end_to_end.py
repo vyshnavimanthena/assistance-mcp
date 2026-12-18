@@ -61,6 +61,9 @@ def test_tools_are_discoverable_with_schemas(db_file):
         assert tool.output_schema and tool.output_schema.get("properties"), tool.name
     amount = next(t for t in tools if t.name == "create_request").input_schema["properties"]["amount_cents"]
     assert amount["type"] == "integer" and amount["minimum"] == 1
+    # Only create_request may duplicate on a blind retry (without client_request_id), so only it is not idempotent.
+    not_idempotent = {t.name for t in tools if not t.annotations.idempotent_hint}
+    assert not_idempotent == {"create_request"}
 
 
 def test_full_workflow_across_three_roles(db_file):

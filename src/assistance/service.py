@@ -315,7 +315,7 @@ def approve_request(conn: sqlite3.Connection, caller: Caller, request_id: str) -
         if request.status == APPROVED:
             applied = False  # R4: a repeated approval changes nothing
         elif request.status != PENDING:
-            raise AppError(INVALID_TRANSITION, f"Cannot approve a {request.status} request.")
+            raise AppError(INVALID_TRANSITION, f"Cannot approve a request that is {request.status}.")
         else:
             fund = _fund_figures(conn, request.fund_id)
             if request.amount_cents > fund.available_cents:
@@ -348,13 +348,15 @@ def reject_request(
         if request.status == REJECTED:
             applied = False
         elif request.status != PENDING:
-            raise AppError(INVALID_TRANSITION, f"Cannot reject a {request.status} request.")
+            raise AppError(INVALID_TRANSITION, f"Cannot reject a request that is {request.status}.")
         else:
-            conn.execute(
+            cursor = conn.execute(
                 "UPDATE requests SET status = 'REJECTED', decided_by = ?, decided_at = ?, decision_reason = ?"
                 " WHERE id = ? AND nonprofit_id = ? AND status = 'PENDING'",
                 (caller.staff_id, _now(), reason, request_id, caller.nonprofit_id),
             )
+            if cursor.rowcount != 1:  # defensive: the lock should make this impossible
+                raise AppError(INVALID_TRANSITION, "Request changed during rejection.")
             applied = True
     return _result(conn, caller, request_id, applied)
 
@@ -369,12 +371,14 @@ def record_payment(conn: sqlite3.Connection, caller: Caller, request_id: str) ->
         if request.status == PAID:
             applied = False  # R4/R10: a retried payment changes nothing
         elif request.status != APPROVED:
-            raise AppError(INVALID_TRANSITION, f"Cannot pay a {request.status} request; it must be APPROVED.")
+            raise AppError(INVALID_TRANSITION, f"Cannot pay a request that is {request.status}; it must be APPROVED.")
         else:
-            conn.execute(
+            cursor = conn.execute(
                 "UPDATE requests SET status = 'PAID', paid_by = ?, paid_at = ?"
                 " WHERE id = ? AND nonprofit_id = ? AND status = 'APPROVED'",
                 (caller.staff_id, _now(), request_id, caller.nonprofit_id),
             )
+            if cursor.rowcount != 1:  # defensive: the lock should make this impossible
+                raise AppError(INVALID_TRANSITION, "Request changed during payment.")
             applied = True
     return _result(conn, caller, request_id, applied)

@@ -12,7 +12,7 @@ import threading
 import time
 
 import pytest
-from conftest import CB_CASEWORKER, CB_MANAGER, RAVI, RENT
+from conftest import CB_CASEWORKER, CB_FINANCE, CB_MANAGER, RAVI, RENT
 
 from assistance import db, seed, service
 from assistance.errors import INSUFFICIENT_FUNDS, AppError
@@ -118,3 +118,37 @@ def test_the_race_test_detects_overspending_when_the_lock_is_removed(tmp_path, m
 
     assert list(outcomes.values()) == ["APPROVED", "APPROVED"]
     assert available(db_file) == -20_000  # the overspend the lock prevents
+
+
+@pytest.mark.parametrize(
+    "action, start, changed_to",
+    [
+        ("approve", "PENDING", "REJECTED"),
+        ("reject", "PENDING", "APPROVED"),
+        ("pay", "APPROVED", "PAID"),
+    ],
+)
+def test_status_guard_refuses_a_stale_read(conn, who, make_request, monkeypatch, action, start, changed_to):
+    """R4, R8: second line of defence behind the lock.
+
+    The lock makes this impossible in practice, so we fake it: each action is handed a stale copy of
+    the request (still `start`) while the row has already moved to `changed_to`. The UPDATE's
+    `AND status = ...` guard must change nothing and the action must refuse, not report success.
+    """
+    request_id = make_request()
+    if start == "APPROVED":
+        service.approve_request(conn, who(CB_MANAGER), request_id)
+    stale = service.get_request(conn, who(CB_MANAGER), request_id)
+    conn.execute("UPDATE requests SET status = ? WHERE id = ?", (changed_to, request_id))
+    monkeypatch.setattr(service, "_load_request", lambda *_: stale)
+
+    calls = {
+        "approve": lambda: service.approve_request(conn, who(CB_MANAGER), request_id),
+        "reject": lambda: service.reject_request(conn, who(CB_MANAGER), request_id),
+        "pay": lambda: service.record_payment(conn, who(CB_FINANCE), request_id),
+    }
+    with pytest.raises(AppError) as excinfo:
+        calls[action]()
+    assert excinfo.value.code == "INVALID_TRANSITION"
+    monkeypatch.undo()
+    assert service.get_request(conn, who(CB_MANAGER), request_id).status == changed_to

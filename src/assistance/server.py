@@ -25,6 +25,8 @@ T = TypeVar("T")
 
 READ = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
 WRITE = ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
+# create_request repeats safely only when the client sends a client_request_id, so it is not marked idempotent.
+CREATE = ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=False, open_world_hint=False)
 
 RequestId = Annotated[str, Field(min_length=1, description="Request ID, e.g. req_1a2b3c4d5e6f")]
 FundId = Annotated[str, Field(min_length=1, description="Fund ID from list_funds, e.g. fund_cb_rent")]
@@ -98,7 +100,7 @@ def list_requests(
 # ---------------------------------------------------------------- write tools (one role each)
 
 
-@mcp.tool(annotations=WRITE)
+@mcp.tool(annotations=CREATE)
 def create_request(
     participant_id: Annotated[str, Field(min_length=1, description="Participant ID from list_participants")],
     fund_id: FundId,
